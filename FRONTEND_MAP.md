@@ -6,15 +6,17 @@ Read this first when fixing a bug, then open only the files it points to.
 
 | What | Where |
 |---|---|
-| Page shell | `index.html` |
+| Page shell, hero image preload | `index.html` |
 | Entry point, font imports | `src/main.tsx` |
 | Section order (single page, no router) | `src/App.tsx` |
 | Design tokens: colour, type, spacing, easing | `src/styles/tokens.css` |
 | Base styles, focus ring, section colours, page container | `src/styles/global.css` |
 | Reduced motion, CSS | `src/styles/global.css` |
-| Reduced motion, Motion and GSAP | added in phases 2 and 3 |
+| Motion setup and its reduced motion setting | `src/App.tsx` |
+| Reduced motion, GSAP | added in phase 3 |
 | Header, skip link and nav links | `src/components/Header.tsx` |
-| Footer and "Demo project" notice | `src/components/Footer.tsx` |
+| Footer, "Demo project" notice, photo credit | `src/components/Footer.tsx` |
+| Photo sources and licences | `CREDITS.md` |
 | Favicon | `public/favicon.svg` |
 
 Section colours: `on-espresso` for header, hero, story and footer; `on-cream` for menu, gallery and visit.
@@ -23,7 +25,7 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 
 | Section | Component | Children | Hooks | Styles | Assets | Animation (library, trigger, cleanup) |
 |---|---|---|---|---|---|---|
-| Hero | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 2 |
+| Hero | `src/sections/Hero.tsx` | none | Motion: `useScroll`, `useTransform`, `useReducedMotion` | Tailwind classes | `src/assets/images/hero-*` | Motion: headline lines on load, two photo layers on scroll; cleanup is automatic |
 | Story | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 3 |
 | Menu | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 4 |
 | Gallery | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 4 |
@@ -33,8 +35,9 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 
 | Symptom | Where to look |
 |---|---|
-| Scroll jank | The section's animation entry above; no scroll animation exists yet |
+| Scroll jank | The section's animation entry above |
 | Pinning broken | Story, phase 3; also `overflow-x: clip` in `src/styles/global.css` |
+| Hero image downloads twice | Widths and sizes must match in `index.html` and `src/sections/Hero.tsx` |
 | Layout shift | Font imports in `src/main.tsx`; image dimensions in the section |
 | Mobile overflow | `.page` in `src/styles/global.css`; nav row in `src/components/Header.tsx` |
 | Animation not firing | Reduced motion setting in the OS, then the section's animation entry |

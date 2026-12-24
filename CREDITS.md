@@ -1,0 +1,21 @@
+# Credits
+
+All photos come from Wikimedia Commons. Maison Ambré is a fictional café: the photographers and any business named in a photo title have no connection with it.
+
+| Use | Photo | Author | Licence | Status |
+|---|---|---|---|---|
+| Hero | [Roasted coffee beans on the surface. 01](https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg) | A S M Jobaer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | In use |
+| Story 1, green beans | [Green Bean Coffee](https://commons.wikimedia.org/wiki/File:Green_Bean_Coffee.jpg) | DeaPeaJay | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | Phase 3 |
+| Story 2, roast | [Coffee roasting machine, The Roastery, Coaltown Coffee, Ammanford, Wales](https://commons.wikimedia.org/wiki/File:Coffee_roasting_machine,_The_Roastery,_Coaltown_Coffee,_Ammanford,_Wales.jpg) | Vouliagmeni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Phase 3 |
+| Story 3, cool | [Cooling time for coffee](https://commons.wikimedia.org/wiki/File:Cooling_time_for_coffee.jpg) | Jameswasswa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Phase 3 |
+| Story 4, pour | [Espresso coffee pouring from retro espresso machine](https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Phase 3 |
+| Gallery | [Espresso Coffee 01](https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg) | Jubair1985 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Phase 4 |
+| Gallery | [Almond croissant - Workshop Coffee Lab 2025-06-27](https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg) | Andy Li | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Phase 4 |
+| Gallery | [Cardamom buns](https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg) | W.carter | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Phase 4 |
+| Gallery | [Home made sour dough bread](https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg) | Tomascastelazo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Phase 4 |
+
+## Changes made
+
+- **Hero:** background removed, mirrored, trimmed and warmed in colour. One bean was cut out as a separate foreground layer. The edited files (`src/assets/images/hero-*`) are shared under CC BY-SA 4.0, like the original.
+
+Fonts: Gloock and Instrument Sans, both under the SIL Open Font License, installed through Fontsource.

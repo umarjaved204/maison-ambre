@@ -7,6 +7,15 @@
     <meta name="description" content="Maison Ambré is a fictional café. This website is a portfolio demo." />
     <meta name="theme-color" content="#1e120c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Main hero layer. Keep the widths and sizes in step with src/sections/Hero.tsx. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      fetchpriority="high"
+      imagesrcset="/src/assets/images/hero-beans-640.avif 640w, /src/assets/images/hero-beans-960.avif 960w, /src/assets/images/hero-beans-1440.avif 1440w, /src/assets/images/hero-beans-1920.avif 1920w"
+      imagesizes="(min-width: 64rem) 56vw, 115vw"
+    />
   </head>
   <body>
     <div id="root"></div>
