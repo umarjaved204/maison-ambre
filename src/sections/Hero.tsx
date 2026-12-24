@@ -83,7 +83,7 @@ export default function Hero() {
 
       <m.div
         style={{ y: reduced ? 0 : frontY }}
-        className="pointer-events-none absolute -right-8 -bottom-10 w-32 lg:right-[4vw] lg:-bottom-16 lg:w-56"
+        className="pointer-events-none absolute z-[5] -right-8 -bottom-10 w-32 lg:right-[4vw] lg:-bottom-16 lg:w-56"
       >
         <picture>
           <source type="image/avif" srcSet={front} />
