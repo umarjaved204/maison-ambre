@@ -1,0 +1,27 @@
+@theme {
+  --color-espresso: #1e120c;
+  --color-cream: #f6ebd9;
+  --color-amber: #d98a1f;
+  --color-amber-deep: #8a4b08;
+
+  --font-display: 'Gloock', Georgia, serif;
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-title: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-title--line-height: 1.1;
+
+  --spacing-gutter: clamp(1rem, 5vw, 4rem);
+  --spacing-section: clamp(4rem, 10vw, 8rem);
+  --container-page: 75rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Read the current section's colours, set by .on-espresso and .on-cream. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+}

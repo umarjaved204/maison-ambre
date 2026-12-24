@@ -1,0 +1,83 @@
+/* Hallmark · theme: custom, palette and faces chosen by the owner · idea: "late-afternoon light over coffee" · nav: wordmark and four links · footer: wordmark and demo notice */
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-amber-deep) var(--color-espresso);
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-espresso);
+  }
+
+  body {
+    background: var(--color-espresso);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent, var(--color-amber));
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .on-espresso {
+    --surface: var(--color-espresso);
+    --ink: var(--color-cream);
+    --accent: var(--color-amber);
+  }
+
+  /* Amber fails contrast on cream, so the accent is the deep one here. */
+  .on-cream {
+    --surface: var(--color-cream);
+    --ink: var(--color-espresso);
+    --accent: var(--color-amber-deep);
+  }
+
+  .on-espresso,
+  .on-cream {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .page {
+    width: 100%;
+    max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+}
