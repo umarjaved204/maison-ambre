@@ -80,4 +80,146 @@
     margin-inline: auto;
     padding-inline: var(--spacing-gutter);
   }
+
+  /* Story: a plain list by default, one pinned scene when there is motion and room for it. */
+  .story-title,
+  .story-text {
+    /* Same left edge as .page, while the photo runs to the screen edge. */
+    padding-inline: max(var(--spacing-gutter), (100cqw - var(--container-page)) / 2) var(--spacing-gutter);
+  }
+
+  .story-stage {
+    container-type: inline-size;
+    padding-block: var(--spacing-section);
+  }
+
+  .story-steps {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .story-step {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .story-frame {
+    overflow: clip;
+  }
+
+  .story-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .story-progress {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .story-step {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .story-frame {
+      order: 1;
+    }
+  }
+
+  /* Keep the query in step with src/sections/Story.tsx. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+    .story-pinned {
+      height: 450svh;
+
+      .story-stage {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100svh;
+        padding-block: 1.5rem;
+      }
+
+      .story-steps {
+        flex: 1;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 1.25rem 0;
+        margin-top: 1rem;
+      }
+
+      /* Every step shares the same two rows, so the photo never changes size. */
+      .story-step {
+        grid-area: 1 / 1 / span 2 / 1;
+        grid-template-rows: subgrid;
+        gap: inherit;
+      }
+
+      .story-mask,
+      .story-mask picture,
+      .story-photo {
+        display: block;
+        height: 100%;
+      }
+
+      .story-mask {
+        overflow: clip;
+      }
+
+      .story-photo {
+        object-fit: cover;
+      }
+
+      /* Hidden until GSAP takes over. */
+      .story-step:nth-child(n + 2) :is(.story-mask, .story-text) {
+        opacity: 0;
+      }
+
+      .story-progress {
+        display: block;
+        position: absolute;
+        inset: auto 0 0;
+        height: 4px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .story-pinned {
+        .story-stage {
+          padding-block: 0;
+        }
+
+        .story-title {
+          position: absolute;
+          top: 4rem;
+          left: 0;
+        }
+
+        .story-steps {
+          grid-template-rows: minmax(0, 1fr);
+          margin-top: 0;
+        }
+
+        .story-step {
+          grid-area: 1 / 1;
+        }
+
+        .story-frame {
+          height: 100%;
+          min-height: 0;
+        }
+
+        .story-text {
+          align-self: end;
+          padding-bottom: 4rem;
+        }
+      }
+    }
+  }
 }
