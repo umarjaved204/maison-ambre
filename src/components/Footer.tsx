@@ -89,8 +89,9 @@ export default function Footer() {
         <p>
           <strong>Demo project.</strong> This café is fictional.
         </p>
-        <div className="w-full">
-          <p>Photos, edited:</p>
+        <details className="w-full">
+          <summary className="w-fit cursor-pointer py-2.5 hover:text-accent">Photo credits</summary>
+          <p className="mt-2">All photos were edited.</p>
           <ul className="flex flex-wrap gap-x-6">
             {photos.map(({ use, author, page, licence, licenceUrl }) => (
               <li key={page}>
@@ -105,7 +106,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       </div>
     </footer>
   )
