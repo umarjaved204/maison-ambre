@@ -1,4 +1,4 @@
-import { m, useReducedMotion } from 'motion/react'
+import { m } from 'motion/react'
 import { useRef } from 'react'
 import wall640 from '../assets/images/gallery-wall-640.avif'
 import wall1600 from '../assets/images/gallery-wall-1600.avif'
@@ -62,7 +62,6 @@ const photo = { hidden: { y: '-100%' }, shown: { y: 0, transition } }
 export default function Gallery() {
   const ref = useRef<HTMLElement>(null)
   const near = useNear(ref)
-  const reduced = useReducedMotion()
 
   return (
     <section ref={ref} id="gallery" aria-labelledby="gallery-title" className="on-espresso py-section">
@@ -75,12 +74,13 @@ export default function Gallery() {
             <figure key={caption} className={`flex flex-col ${span}`}>
               <m.div
                 className={`relative overflow-clip ${frame}`}
-                initial={reduced ? false : 'hidden'}
+                initial="hidden"
                 whileInView="shown"
                 viewport={{ once: true, amount: 0.25 }}
               >
-                <m.div variants={mask} className="absolute inset-0 overflow-clip">
-                  <m.picture variants={photo} className="block size-full">
+                {/* Reduced motion is CSS here: the prerendered page can't know the setting. */}
+                <m.div variants={mask} className="absolute inset-0 overflow-clip motion-reduce:transform-none!">
+                  <m.picture variants={photo} className="block size-full motion-reduce:transform-none!">
                     <source type="image/avif" srcSet={srcSet} sizes={sizes} />
                     <img
                       src={webp}

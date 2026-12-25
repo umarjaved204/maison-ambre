@@ -20,7 +20,7 @@ Photos come from Wikimedia Commons, except the menu and gallery photos, which co
 
 - **Hero:** background removed, mirrored, trimmed and warmed in colour. One bean was cut out as a separate foreground layer. The edited files (`src/assets/images/hero-*`) are shared under CC BY-SA 4.0, like the original.
 - **Story:** cropped to 4:5 and warmed in colour; the maker's name was removed from the roaster. The edited green, roast and cool photos (`src/assets/images/story-*`) are shared under the same licences as their originals.
-- **Menu:** both photos cropped to 4:5.
-- **Gallery:** cropped and given one shared warm tone. The loaf photo's blue shirt was recoloured brown, and a real café's name was blurred in the café wall photo.
+- **Menu:** both photos cropped to 4:5 and warmed in colour.
+- **Gallery:** cropped and given one shared warm tone. The loaf photo's blue shirt was recoloured brown, and a real café's name was blurred and a wall socket removed in the café wall photo.
 
 Fonts: Gloock and Instrument Sans, both under the SIL Open Font License, installed through Fontsource.
