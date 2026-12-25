@@ -42,7 +42,7 @@ export default function Visit() {
           </dl>
         </div>
         {/* Holds the form's height until it loads. */}
-        <div className={failed ? '' : 'min-h-[41rem] sm:min-h-[30rem]'}>
+        <div id="reserve" className={`scroll-mt-8 ${failed ? '' : 'min-h-[41rem] sm:min-h-[30rem]'}`}>
           {Form && <Form {...tables} />}
           {failed && (
             <div role="alert">

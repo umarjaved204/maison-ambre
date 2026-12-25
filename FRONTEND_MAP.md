@@ -17,7 +17,7 @@ Read this first when fixing a bug, then open only the files it points to.
 | Reduced motion, CSS | `src/styles/global.css` |
 | Motion setup and its reduced motion setting | `src/App.tsx` |
 | Reduced motion, GSAP | `pinned` query in `src/sections/Story.tsx`, matched in `src/styles/global.css` |
-| Header, skip link and nav links | `src/components/Header.tsx` |
+| Header, skip link, nav links and reserve button | `src/components/Header.tsx` |
 | Footer, "Demo project" notice, photo credits | `src/components/Footer.tsx` |
 | Photo sources and licences | `CREDITS.md` |
 | Favicon | `public/favicon.svg` |
