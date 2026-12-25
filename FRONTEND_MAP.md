@@ -22,7 +22,7 @@ Read this first when fixing a bug, then open only the files it points to.
 | Photo sources and licences | `CREDITS.md` |
 | Favicon | `public/favicon.svg` |
 
-Section colours: `on-espresso` for header, hero, story and footer; `on-cream` for menu, gallery and visit.
+Section colours: `on-espresso` for header, hero, story, gallery and footer; `on-cream` for menu and visit.
 
 ## Sections
 
@@ -31,7 +31,7 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 | Hero | `src/sections/Hero.tsx` | none | Motion: `useScroll`, `useTransform`, `useReducedMotion` | Tailwind classes | `src/assets/images/hero-*` | Motion: headline lines on load, two photo layers on scroll; cleanup is automatic |
 | Story | `src/sections/Story.tsx` | none | `useNear`, `useState`, `useEffect`, `useRef` | `.story-*` in `src/styles/global.css` | `src/assets/images/story-*` | GSAP ScrollTrigger: scrubbed timeline, loaded one screen before the section; `matchMedia().revert()` on unmount |
 | Menu | `src/sections/Menu.tsx` | `src/components/MenuTabs.tsx` (Astryx) | `useNear`; Motion: `useSpring`, `useReducedMotion` | Tailwind classes; `src/components/AmbreTheme.tsx` | `src/assets/images/menu-*` | Motion: fade on tab change, photo tilt on mouse move; cleanup is automatic |
-| Gallery | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 4 |
+| Gallery | `src/sections/Gallery.tsx` | none | `useNear`; Motion: `useReducedMotion` | Tailwind classes | `src/assets/images/gallery-*` | Motion: each photo uncovered once on scroll; cleanup is automatic |
 | Visit | `src/sections/Visit.tsx` | `src/components/ReserveForm.tsx` (Astryx, native date and time) | `useNear`, `useState` | Tailwind classes; `src/components/AmbreTheme.tsx` | none | none |
 
 ## Symptom -> where to look
