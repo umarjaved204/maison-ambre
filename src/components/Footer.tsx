@@ -37,6 +37,13 @@ const photos = [
     licence: 'CC BY 2.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
   },
+  {
+    use: 'Bakery',
+    author: 'JESHOOTS.com',
+    page: 'https://stocksnap.io/photo/croissant-pastry-3020ACDE09',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
 ]
 
 export default function Footer() {

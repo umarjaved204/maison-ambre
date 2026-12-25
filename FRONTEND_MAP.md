@@ -13,6 +13,7 @@ Read this first when fixing a bug, then open only the files it points to.
 | Base styles, focus ring, section colours, page container | `src/styles/global.css` |
 | Astryx theme and stylesheet, for lazy-loaded parts only | `src/components/AmbreTheme.tsx` |
 | CSS layer order, Astryx text overrides | `src/styles/global.css` |
+| Loading a part one screen before it shows | `src/hooks/useNear.ts` |
 | Reduced motion, CSS | `src/styles/global.css` |
 | Motion setup and its reduced motion setting | `src/App.tsx` |
 | Reduced motion, GSAP | `pinned` query in `src/sections/Story.tsx`, matched in `src/styles/global.css` |
@@ -28,8 +29,8 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 | Section | Component | Children | Hooks | Styles | Assets | Animation (library, trigger, cleanup) |
 |---|---|---|---|---|---|---|
 | Hero | `src/sections/Hero.tsx` | none | Motion: `useScroll`, `useTransform`, `useReducedMotion` | Tailwind classes | `src/assets/images/hero-*` | Motion: headline lines on load, two photo layers on scroll; cleanup is automatic |
-| Story | `src/sections/Story.tsx` | none | `useState`, `useEffect`, `useRef` | `.story-*` in `src/styles/global.css` | `src/assets/images/story-*` | GSAP ScrollTrigger: scrubbed timeline, loaded one screen before the section; `matchMedia().revert()` on unmount |
-| Menu | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 4 |
+| Story | `src/sections/Story.tsx` | none | `useNear`, `useState`, `useEffect`, `useRef` | `.story-*` in `src/styles/global.css` | `src/assets/images/story-*` | GSAP ScrollTrigger: scrubbed timeline, loaded one screen before the section; `matchMedia().revert()` on unmount |
+| Menu | `src/sections/Menu.tsx` | `src/components/MenuTabs.tsx` (Astryx) | `useNear`; Motion: `useSpring`, `useReducedMotion` | Tailwind classes; `src/components/AmbreTheme.tsx` | `src/assets/images/menu-*` | Motion: fade on tab change, photo tilt on mouse move; cleanup is automatic |
 | Gallery | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 4 |
 | Visit | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 5 |
 
@@ -44,5 +45,7 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 | Layout shift | Font imports in `src/main.tsx`; image dimensions in the section |
 | Mobile overflow | `.page` in `src/styles/global.css`; nav row in `src/components/Header.tsx` |
 | Animation not firing | Reduced motion setting in the OS, then the section's animation entry |
+| Menu shows two lists and no tabs | Expected if the tabs failed to load; `src/components/MenuTabs.tsx` |
+| Wrong menu item, price or euro format | `categories` and `euros` in `src/sections/Menu.tsx` |
 | Astryx restyles our text, or its styles beat ours | `@layer` line and base text rules in `src/styles/global.css` |
 | Wrong text or accent colour | `on-espresso` and `on-cream` in `src/styles/global.css` |
