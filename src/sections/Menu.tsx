@@ -28,9 +28,9 @@ const categories = [
     items: [
       { name: 'Almond croissant', text: 'Filled, baked twice, heavy with almonds', price: 4.4 },
       { name: 'Butter croissant', text: 'Crisp outside, soft in the middle', price: 2.9 },
-      { name: 'Cardamom bun', text: 'Knotted dough with butter and spice', price: 3.7 },
+      { name: 'Cinnamon bun', text: 'Rolled with butter, sugar and spice', price: 3.7 },
       { name: 'Sourdough toast', text: 'Two slices with salted butter and jam', price: 4.8 },
-      { name: 'Financier', text: 'A small brown butter and almond cake', price: 2.5 },
+      { name: 'Morning loaf', text: 'A whole round sourdough to take home', price: 6.5 },
       { name: 'Orange cake', text: 'Made with olive oil, cut thick', price: 4.2 },
     ],
   },
