@@ -11,6 +11,8 @@ Read this first when fixing a bug, then open only the files it points to.
 | Section order (single page, no router) | `src/App.tsx` |
 | Design tokens: colour, type, spacing, easing | `src/styles/tokens.css` |
 | Base styles, focus ring, section colours, page container | `src/styles/global.css` |
+| Astryx theme and stylesheet, for lazy-loaded parts only | `src/components/AmbreTheme.tsx` |
+| CSS layer order, Astryx text overrides | `src/styles/global.css` |
 | Reduced motion, CSS | `src/styles/global.css` |
 | Motion setup and its reduced motion setting | `src/App.tsx` |
 | Reduced motion, GSAP | `pinned` query in `src/sections/Story.tsx`, matched in `src/styles/global.css` |
@@ -42,4 +44,5 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 | Layout shift | Font imports in `src/main.tsx`; image dimensions in the section |
 | Mobile overflow | `.page` in `src/styles/global.css`; nav row in `src/components/Header.tsx` |
 | Animation not firing | Reduced motion setting in the OS, then the section's animation entry |
+| Astryx restyles our text, or its styles beat ours | `@layer` line and base text rules in `src/styles/global.css` |
 | Wrong text or accent colour | `on-espresso` and `on-cream` in `src/styles/global.css` |
