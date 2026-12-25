@@ -8,6 +8,7 @@ Read this first when fixing a bug, then open only the files it points to.
 |---|---|
 | Page shell, hero image preload | `index.html` |
 | Entry point, font imports | `src/main.tsx` |
+| Writing the page into the built HTML | `src/prerender.tsx`, `prerender.mjs`, `build` in `package.json` |
 | Section order (single page, no router) | `src/App.tsx` |
 | Design tokens: colour, type, spacing, easing | `src/styles/tokens.css` |
 | Base styles, focus ring, section colours, page container | `src/styles/global.css` |
@@ -28,10 +29,10 @@ Section colours: `on-espresso` for header, hero, story, gallery and footer; `on-
 
 | Section | Component | Children | Hooks | Styles | Assets | Animation (library, trigger, cleanup) |
 |---|---|---|---|---|---|---|
-| Hero | `src/sections/Hero.tsx` | none | Motion: `useScroll`, `useTransform`, `useReducedMotion` | Tailwind classes | `src/assets/images/hero-*` | Motion: headline lines on load, two photo layers on scroll; cleanup is automatic |
+| Hero | `src/sections/Hero.tsx` | none | Motion: `useScroll`, `useTransform`, `useReducedMotion` | Tailwind classes | `src/assets/images/hero-*` | CSS `rise` in `src/styles/tokens.css`: headline lines on load. Motion: two photo layers on scroll; cleanup is automatic |
 | Story | `src/sections/Story.tsx` | none | `useNear`, `useState`, `useEffect`, `useRef` | `.story-*` in `src/styles/global.css` | `src/assets/images/story-*` | GSAP ScrollTrigger: scrubbed timeline, loaded one screen before the section; `matchMedia().revert()` on unmount |
 | Menu | `src/sections/Menu.tsx` | `src/components/MenuTabs.tsx` (Astryx) | `useNear`; Motion: `useSpring`, `useReducedMotion` | Tailwind classes; `src/components/AmbreTheme.tsx` | `src/assets/images/menu-*` | Motion: fade on tab change, photo tilt on mouse move; cleanup is automatic |
-| Gallery | `src/sections/Gallery.tsx` | none | `useNear`; Motion: `useReducedMotion` | Tailwind classes | `src/assets/images/gallery-*` | Motion: each photo uncovered once on scroll; cleanup is automatic |
+| Gallery | `src/sections/Gallery.tsx` | none | `useNear` | Tailwind classes, including reduced motion | `src/assets/images/gallery-*` | Motion: each photo uncovered once on scroll; cleanup is automatic |
 | Visit | `src/sections/Visit.tsx` | `src/components/ReserveForm.tsx` (Astryx, native date and time) | `useNear`, `useState` | Tailwind classes; `src/components/AmbreTheme.tsx` | none | none |
 
 ## Symptom -> where to look
@@ -42,6 +43,7 @@ Section colours: `on-espresso` for header, hero, story, gallery and footer; `on-
 | Pinning broken | `.story-pinned` (CSS sticky, not a GSAP pin) and `overflow-x: clip` in `src/styles/global.css` |
 | Story shows as a plain list | Expected with reduced motion, under 30rem height, or if GSAP failed to load |
 | Hero image downloads twice | Widths and sizes must match in `index.html` and `src/sections/Hero.tsx` |
+| Hydration error in the console | The first render must match the built HTML; see `src/main.tsx` and `src/prerender.tsx` |
 | Layout shift | Font imports in `src/main.tsx`; image dimensions in the section |
 | Mobile overflow | `.page` in `src/styles/global.css`; nav row in `src/components/Header.tsx` |
 | Animation not firing | Reduced motion setting in the OS, then the section's animation entry |

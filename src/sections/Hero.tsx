@@ -33,14 +33,10 @@ export default function Hero() {
         <h1 id="hero-title" className="text-display">
           {lines.map((line, i) => (
             <span key={line} className="block overflow-clip pb-[0.12em]">
-              <m.span
-                className="block"
-                initial={{ y: '115%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              >
+              {/* CSS, not Motion, so the headline doesn't wait for React. */}
+              <span className="block motion-safe:animate-rise" style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
                 {line}{' '}
-              </m.span>
+              </span>
             </span>
           ))}
         </h1>
