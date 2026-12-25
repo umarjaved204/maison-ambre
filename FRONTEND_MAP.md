@@ -32,7 +32,7 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 | Story | `src/sections/Story.tsx` | none | `useNear`, `useState`, `useEffect`, `useRef` | `.story-*` in `src/styles/global.css` | `src/assets/images/story-*` | GSAP ScrollTrigger: scrubbed timeline, loaded one screen before the section; `matchMedia().revert()` on unmount |
 | Menu | `src/sections/Menu.tsx` | `src/components/MenuTabs.tsx` (Astryx) | `useNear`; Motion: `useSpring`, `useReducedMotion` | Tailwind classes; `src/components/AmbreTheme.tsx` | `src/assets/images/menu-*` | Motion: fade on tab change, photo tilt on mouse move; cleanup is automatic |
 | Gallery | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 4 |
-| Visit | shell in `src/App.tsx` | none | none | Tailwind classes | none | none yet, phase 5 |
+| Visit | `src/sections/Visit.tsx` | `src/components/ReserveForm.tsx` (Astryx, native date and time) | `useNear`, `useState` | Tailwind classes; `src/components/AmbreTheme.tsx` | none | none |
 
 ## Symptom -> where to look
 
@@ -47,5 +47,7 @@ Section colours: `on-espresso` for header, hero, story and footer; `on-cream` fo
 | Animation not firing | Reduced motion setting in the OS, then the section's animation entry |
 | Menu shows two lists and no tabs | Expected if the tabs failed to load; `src/components/MenuTabs.tsx` |
 | Wrong menu item, price or euro format | `categories` and `euros` in `src/sections/Menu.tsx` |
+| Form missing, or "didn't load" message | `src/components/ReserveForm.tsx`, loaded by `src/sections/Visit.tsx` |
+| Wrong form error or booking times | `validate` in `src/components/ReserveForm.tsx`; `tables` in `src/sections/Visit.tsx` |
 | Astryx restyles our text, or its styles beat ours | `@layer` line and base text rules in `src/styles/global.css` |
 | Wrong text or accent colour | `on-espresso` and `on-cream` in `src/styles/global.css` |

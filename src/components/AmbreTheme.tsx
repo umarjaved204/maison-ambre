@@ -9,6 +9,8 @@ const ambre = defineTheme({
   name: 'ambre',
   tokens: {
     '--color-accent': 'var(--color-amber-deep)',
+    // Astryx draws the focus ring on fields with this one.
+    '--color-accent-muted': 'var(--color-amber-deep)',
     '--color-text-accent': 'var(--color-amber-deep)',
     '--color-icon-accent': 'var(--color-amber-deep)',
     '--color-on-accent': 'var(--color-cream)',

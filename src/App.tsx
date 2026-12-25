@@ -4,12 +4,7 @@ import Header from './components/Header'
 import Hero from './sections/Hero'
 import Menu from './sections/Menu'
 import Story from './sections/Story'
-
-// Placeholder shells: each one is replaced by its real section in phases 4 and 5.
-const shells = [
-  { id: 'gallery', title: 'Gallery', surface: 'on-cream' },
-  { id: 'visit', title: 'Visit', surface: 'on-cream' },
-]
+import Visit from './sections/Visit'
 
 export default function App() {
   return (
@@ -21,15 +16,15 @@ export default function App() {
             <Hero />
             <Story />
             <Menu />
-            {shells.map(({ id, title, surface }) => (
-              <section key={id} id={id} aria-labelledby={`${id}-title`} className={`${surface} py-section`}>
-                <div className="page">
-                  <h2 id={`${id}-title`} className="text-title">
-                    {title}
-                  </h2>
-                </div>
-              </section>
-            ))}
+            {/* Placeholder until the gallery is built. */}
+            <section id="gallery" aria-labelledby="gallery-title" className="on-cream py-section">
+              <div className="page">
+                <h2 id="gallery-title" className="text-title">
+                  Gallery
+                </h2>
+              </div>
+            </section>
+            <Visit />
           </main>
           <Footer />
         </div>
