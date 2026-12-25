@@ -38,6 +38,13 @@ const photos = [
     licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
   },
   {
+    use: 'Coffee',
+    author: 'phatonlaphat thongsriphong',
+    page: 'https://stocksnap.io/photo/coffee-cup-CQQMILRZPU',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
     use: 'Bakery',
     author: 'JESHOOTS.com',
     page: 'https://stocksnap.io/photo/croissant-pastry-3020ACDE09',

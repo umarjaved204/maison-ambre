@@ -12,7 +12,7 @@ import { useNear } from '../hooks/useNear'
 const categories = [
   {
     label: 'Coffee',
-    photo: { small: coffee640, large: coffee1000, webp: coffeeWebp, alt: 'Espresso dripping from a chrome machine into two glass cups' },
+    photo: { small: coffee640, large: coffee1000, webp: coffeeWebp, crop: 'object-[50%_30%]', alt: 'Flat white with a leaf pattern in a glass, on a wooden table' },
     items: [
       { name: 'Espresso', text: 'The house roast, short and dark', price: 2.6 },
       { name: 'Cortado', text: 'Equal parts espresso and warm milk', price: 3.4 },
@@ -24,7 +24,7 @@ const categories = [
   },
   {
     label: 'Bakery',
-    photo: { small: bakery640, large: bakery1000, webp: bakeryWebp, alt: 'Glazed croissant on a white plate in warm afternoon light' },
+    photo: { small: bakery640, large: bakery1000, webp: bakeryWebp, crop: 'object-[50%_75%]', alt: 'Glazed croissant on a white plate in warm afternoon light' },
     items: [
       { name: 'Almond croissant', text: 'Filled, baked twice, heavy with almonds', price: 4.4 },
       { name: 'Butter croissant', text: 'Crisp outside, soft in the middle', price: 2.9 },
@@ -40,7 +40,7 @@ type Category = (typeof categories)[number]
 
 const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
 
-function Photo({ small, large, webp, alt }: Category['photo']) {
+function Photo({ small, large, webp, crop, alt }: Category['photo']) {
   const reduced = useReducedMotion()
   const rotateX = useSpring(0, { stiffness: 150, damping: 20 })
   const rotateY = useSpring(0, { stiffness: 150, damping: 20 })
@@ -70,7 +70,7 @@ function Photo({ small, large, webp, alt }: Category['photo']) {
             loading="lazy"
             decoding="async"
             alt={alt}
-            className="block aspect-[3/2] h-auto w-full object-cover object-[50%_75%] lg:aspect-auto lg:h-full"
+            className={`block aspect-[3/2] h-auto w-full object-cover ${crop} lg:aspect-auto lg:h-full`}
           />
         </picture>
       </m.div>
