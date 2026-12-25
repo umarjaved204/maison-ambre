@@ -37,6 +37,48 @@ const photos = [
     licence: 'CC BY 2.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
   },
+  {
+    use: 'Coffee',
+    author: 'phatonlaphat thongsriphong',
+    page: 'https://stocksnap.io/photo/coffee-cup-CQQMILRZPU',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    use: 'Bakery',
+    author: 'JESHOOTS.com',
+    page: 'https://stocksnap.io/photo/croissant-pastry-3020ACDE09',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    use: 'Café wall',
+    author: 'Afta Putta Gunawan',
+    page: 'https://stocksnap.io/photo/decor-coffee-EIB873F1MT',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    use: 'Loaf',
+    author: 'Matt Bango',
+    page: 'https://stocksnap.io/photo/homemade-bread-BBKT99QQYN',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    use: 'Buns',
+    author: 'Snufkin',
+    page: 'https://stocksnap.io/photo/cinnamon-roll-Z60VG68WD0',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  {
+    use: 'Window seat',
+    author: 'Kari Shea',
+    page: 'https://stocksnap.io/photo/coffee-bean-XO4IJW5K20',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
 ]
 
 export default function Footer() {

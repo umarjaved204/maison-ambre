@@ -11,6 +11,7 @@ import coolWebp from '../assets/images/story-cool-640.webp'
 import pour640 from '../assets/images/story-pour-640.avif'
 import pour1000 from '../assets/images/story-pour-1000.avif'
 import pourWebp from '../assets/images/story-pour-640.webp'
+import { useNear } from '../hooks/useNear'
 
 const steps = [
   {
@@ -52,22 +53,9 @@ const pinned = '(prefers-reduced-motion: no-preference) and (min-height: 30rem)'
 
 export default function Story() {
   const ref = useRef<HTMLElement>(null)
-  const [near, setNear] = useState(false)
+  const near = useNear(ref)
   // Without GSAP the steps fall back to a plain list.
   const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        setNear(true)
-        observer.disconnect()
-      },
-      { rootMargin: '100% 0px' },
-    )
-    observer.observe(ref.current!)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!near) return

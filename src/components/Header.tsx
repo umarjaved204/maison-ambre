@@ -14,11 +14,12 @@ export default function Header() {
       >
         Skip to content
       </a>
-      <div className="page flex flex-wrap items-center justify-between gap-x-8 py-4">
+      <div className="page flex flex-wrap items-center justify-between gap-x-2 py-4 sm:gap-x-8">
         <a href="#top" className="py-2 font-display text-2xl">
           Maison Ambré
         </a>
-        <nav aria-label="Main">
+        {/* On phones the links take the second row, below the wordmark and button. */}
+        <nav aria-label="Main" className="order-last w-full md:order-none md:ml-auto md:w-auto">
           <ul className="-mx-3 flex">
             {links.map(({ href, label }) => (
               <li key={href}>
@@ -29,6 +30,12 @@ export default function Header() {
             ))}
           </ul>
         </nav>
+        <a
+          href="#reserve"
+          className="border border-accent px-2.5 py-2.5 font-semibold transition-colors hover:bg-accent hover:text-surface active:opacity-80 sm:px-4"
+        >
+          Reserve a table
+        </a>
       </div>
     </header>
   )

@@ -1,4 +1,7 @@
 /* Hallmark · theme: custom, palette and faces chosen by the owner · idea: "late-afternoon light over coffee" · nav: wordmark and four links · footer: wordmark and demo notice */
+/* Must stay above the imports: it ranks Astryx below our own classes. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import 'tailwindcss';
 @import './tokens.css';
 
@@ -32,6 +35,18 @@
     font-weight: 400;
     overflow-wrap: break-word;
     text-wrap: balance;
+  }
+
+  /* Astryx's theme styles bare text across the whole page. Keep ours. */
+  p {
+    font: inherit;
+  }
+
+  p,
+  h1,
+  h2,
+  h3 {
+    color: inherit;
   }
 
   :focus-visible {
