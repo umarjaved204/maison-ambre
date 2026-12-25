@@ -44,7 +44,7 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <p className="mt-5 max-w-[30ch] text-lg">Beans roasted in the back room, espresso poured until sunset.</p>
+        <p className="mt-5 max-w-[30ch] text-lg">Beans roasted in the back room, espresso poured until late.</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
           <a
             href="#menu"
